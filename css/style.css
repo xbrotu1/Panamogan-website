@@ -293,6 +293,19 @@ figcaption {
   font-weight: 600;
 }
 
+.bespoke-steps {
+  margin: 1.25rem 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-status {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  min-height: 1.5em;
+}
+
 .inquiry-form {
   display: grid;
   gap: 1rem;

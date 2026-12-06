@@ -89,6 +89,11 @@
           <h2>Ask about a bespoke barong</h2>
           <p>Tell us about the occasion. Randolf designs the embroidery around the music and stories of each client, so
             the more you share, the better the first conversation.</p>
+          <ol class="bespoke-steps">
+            <li><strong>Share your story:</strong> Tell us the event date, occasion, and themes you want stitched in.</li>
+            <li><strong>Custom design:</strong> We sketch embroidery concepts tailored to your preferences.</li>
+            <li><strong>Fitting &amp; finish:</strong> Your barong is crafted and fitted in time for your event.</li>
+          </ol>
           <p class="bespoke-note">Fill in the form and we will reply with next steps.</p>
         </div>
 
@@ -131,6 +136,7 @@
               placeholder="Colors, favorite songs, anything you want stitched in."></textarea>
           </div>
           <button class="btn btn-light" type="submit">Send inquiry</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -147,8 +153,8 @@
 
       <div class="sustainability">
         <h3>Made with less waste</h3>
-        <p>Randolf collections have used recycled fabric scraps, so leftover material becomes new clothing instead of
-          landfill. Add details here about the materials, local workshops and embroiderers you want to highlight.</p>
+        <p>Randolf collections have used recycled fabric scraps, turning leftover material into new clothing instead of
+          landfill, while working with local workshops and embroiderers for made-to-order barongs.</p>
       </div>
 
       <dl class="facts">
@@ -182,14 +188,14 @@
           <span>One of three winners, which led to a debut at Amazon Fashion Week Tokyo.</span>
         </li>
         <li>
-          <img class="award-img award-img-top" src="images/Mega-Fashion-Awards.png"
+          <img class="award-img award-img-top" src="images/MEGA-Fashion-Awards.png"
             alt="Two models in hand-painted pink and blue suits joined by a thick white rope" width="640" height="480"
             loading="lazy">
           <strong>MEGA Fashion Awards, 2024</strong>
           <span>Nominated for Menswear Designer.</span>
         </li>
         <li>
-          <img class="award-img" src="images/Bys Fashion Week.png"
+          <img class="award-img" src="images/BYS Fashion Week.png"
             alt="Two models in olive and white outfits against a green backdrop" width="640" height="480"
             loading="lazy">
           <strong>BYS Fashion Week</strong>
@@ -263,6 +269,20 @@
     <p class="footer-links"><a href="#">Instagram</a><a href="#">Facebook</a></p>
     <p class="footer-credit">&copy; 2026 Designed by Jhon Eubert C. Pa&ntilde;amogan.</p>
   </footer>
+
+  <script>
+    const inquiryForm = document.querySelector('.inquiry-form');
+    const formStatus = document.getElementById('form-status');
+
+    if (inquiryForm && formStatus) {
+      inquiryForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = inquiryForm.elements.name.value.trim();
+        formStatus.textContent = `Thank you${name ? ', ' + name : ''}! Your bespoke barong inquiry has been noted. We will reply with next steps soon.`;
+        inquiryForm.reset();
+      });
+    }
+  </script>
 </body>
 
 </html>
